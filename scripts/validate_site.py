@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the dependency-free PhaseAct website before publication."""
+"""Validate the dependency-free MPSG-Control website before publication."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -17,6 +17,24 @@ FORBIDDEN = {
     ".pdf",
 }
 EXPECTED_FACTS = {"73.8%", "100%", "80%", "87.2%", "75.9%"}
+EXPECTED_BRAND = "MPSG-Control"
+EXPECTED_COPY = {
+    "index.html": {
+        "Structured motor phases for robust long-horizon manipulation.",
+        (
+            "MPSG-Control decomposes multimodal robot interaction into physically grounded phases, "
+            "organizes reusable skills as a perception-conditioned graph, and compiles language "
+            "instructions into execution-time topology constraints."
+        ),
+    },
+    "zh/index.html": {
+        "以结构化运动阶段实现鲁棒长时程操作。",
+        (
+            "MPSG-Control 将多模态机器人交互分解为具有物理一致性的阶段，将可复用技能组织为感知条件化图，"
+            "并把语言指令编译为运行时拓扑约束。"
+        ),
+    },
+}
 
 
 class PageParser(HTMLParser):
@@ -81,6 +99,13 @@ def validate_page(page):
     for fact in EXPECTED_FACTS:
         if fact not in text:
             failures.append(f"{page.relative_to(ROOT)}: missing result {fact}")
+    if EXPECTED_BRAND not in text:
+        failures.append(f"{page.relative_to(ROOT)}: missing brand {EXPECTED_BRAND}")
+    if "PhaseAct" in text:
+        failures.append(f"{page.relative_to(ROOT)}: contains legacy brand PhaseAct")
+    for copy in EXPECTED_COPY[str(page.relative_to(ROOT))]:
+        if copy not in text:
+            failures.append(f"{page.relative_to(ROOT)}: missing approved branding copy")
     for token in FORBIDDEN:
         if token.lower() in text.lower():
             failures.append(f"{page.relative_to(ROOT)}: forbidden token {token}")

@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#183b2e">
-    <meta name="description" content="PhaseAct 将长时程机器人操作组织为由感知支撑的运动阶段，实现鲁棒恢复与提示式控制。">
-    <meta property="og:title" content="PhaseAct — 生物启发阶段感知技能图">
-    <meta property="og:description" content="感知当前阶段，重构技能图，并在无需重训底层策略的情况下恢复执行。">
+    <meta name="description" content="MPSG-Control 将多模态机器人交互分解为具有物理一致性的阶段，并将可复用技能组织为感知条件化图。">
+    <meta property="og:title" content="MPSG-Control — 生物启发阶段感知技能图">
+    <meta property="og:description" content="以结构化运动阶段实现鲁棒长时程操作与提示式图约束。">
     <meta property="og:type" content="website">
     <meta property="og:image" content="../assets/images/method-overview.png">
-    <title>PhaseAct — 面向机器人操作的阶段感知技能图</title>
+    <title>MPSG-Control — 生物启发阶段感知技能图</title>
     <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/styles.css">
     <script src="../assets/js/main.js" defer></script>
@@ -19,9 +19,9 @@
 
     <header class="site-header">
       <nav class="nav-shell" aria-label="主导航">
-        <a class="brand" href="#top" aria-label="PhaseAct 首页">
-          <span class="brand-mark" aria-hidden="true">PA</span>
-          <span>PhaseAct</span>
+        <a class="brand" href="#top" aria-label="MPSG-Control 首页">
+          <span class="brand-mark" aria-hidden="true">MC</span>
+          <span>MPSG-Control</span>
         </a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation">菜单</button>
         <div class="nav-links" id="site-navigation" data-nav-links>
@@ -39,9 +39,9 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div data-reveal>
-            <p class="eyebrow">生物启发机器人操作</p>
-            <h1>以阶段组织鲁棒操作。</h1>
-            <p class="hero-copy">PhaseAct 将长时程执行转化为由感知支撑的运动阶段，使机器人能够跳过、回退、恢复，并根据提示重排任务。</p>
+            <p class="eyebrow">生物启发阶段感知技能图</p>
+            <h1>以结构化运动阶段实现鲁棒长时程操作。</h1>
+            <p class="hero-copy">MPSG-Control 将多模态机器人交互分解为具有物理一致性的阶段，将可复用技能组织为感知条件化图，并把语言指令编译为运行时拓扑约束。</p>
             <div class="hero-actions">
               <a class="button primary" href="https://github.com/cheng9911/mpsg_control">查看代码</a>
               <a class="button" href="#method">探索方法</a>
@@ -67,7 +67,7 @@
           <div class="section-heading" data-reveal>
             <p class="eyebrow">为什么需要阶段感知？</p>
             <h2>局部运动稳定，全局结构灵活。</h2>
-            <p>单体策略会让局部感知或接触误差传播到后续整条轨迹。PhaseAct 在底层技能和高层意图之间引入显式执行层。</p>
+            <p>单体策略会让局部感知或接触误差传播到后续整条轨迹。MPSG-Control 在底层技能和高层意图之间引入显式阶段抽象。</p>
           </div>
           <div class="motivation-grid">
             <article class="motivation-card" data-reveal>
@@ -89,7 +89,7 @@
           <div class="section-heading" data-reveal>
             <p class="eyebrow">方法</p>
             <h2>三个模块，一个执行基础。</h2>
-            <p>PhaseAct 将阶段感知、图结构执行和语义干预分离，同时通过显式阶段状态保持三者连接。</p>
+            <p>MPSG-Control 将阶段感知、图结构执行和语义干预分离，同时通过显式阶段状态保持三者连接。</p>
           </div>
           <div class="method-grid">
             <article class="method-card" data-reveal>
@@ -109,7 +109,7 @@
             </article>
           </div>
           <figure class="figure-panel" data-reveal>
-            <img src="../assets/images/method-overview.png" alt="PhaseAct 框架：生物启发、多模态阶段检测、技能图执行与提示式图约束" width="1475" height="650">
+            <img src="../assets/images/method-overview.png" alt="MPSG-Control 框架：生物启发、多模态阶段检测、技能图执行与提示式图约束" width="1475" height="650">
             <figcaption>从反馈驱动的运动基元，扩展到多模态阶段感知、技能图执行与提示式结构控制。</figcaption>
           </figure>
         </div>
@@ -192,7 +192,7 @@
               <figcaption>运行时干预后的感知支撑回退与阶段跳过。</figcaption>
             </figure>
             <figure class="figure-panel" data-reveal>
-              <img src="../assets/images/prompt-control-results.png" alt="提示控制对比，展示 PhaseAct 的顺序符合率、任务成功率和恢复成功率" width="1480" height="390">
+              <img src="../assets/images/prompt-control-results.png" alt="提示控制对比，展示 MPSG-Control 的顺序符合率、任务成功率和恢复成功率" width="1480" height="390">
               <figcaption>硬图约束同时保持严格顺序和故障恢复。</figcaption>
             </figure>
           </div>
@@ -242,7 +242,7 @@
 
     <footer class="site-footer">
       <div class="container footer-grid">
-        <p><strong>PhaseAct</strong><br>以阶段感知结构实现鲁棒长时程机器人操作。</p>
+        <p><strong>MPSG-Control</strong><br>以生物启发阶段感知技能图实现鲁棒长时程机器人操作。</p>
         <div class="footer-links"><a href="https://github.com/cheng9911/mpsg_control">代码</a><a href="https://github.com/cheng9911/mpsg_control/blob/main/LICENSE">MIT 许可证</a><a href="../index.html" lang="en">English</a></div>
       </div>
     </footer>

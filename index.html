@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#183b2e">
-    <meta name="description" content="PhaseAct organizes long-horizon robotic manipulation into perception-grounded motor phases for robust recovery and promptable control.">
-    <meta property="og:title" content="PhaseAct — Bio-Inspired Phase-Aware Skill Graph">
-    <meta property="og:description" content="Perceive the phase, reconfigure the graph, and recover without retraining low-level policies.">
+    <meta name="description" content="MPSG-Control decomposes multimodal robot interaction into physically grounded phases and organizes reusable skills as a perception-conditioned graph.">
+    <meta property="og:title" content="MPSG-Control — Bio-Inspired Phase-Aware Skill Graph">
+    <meta property="og:description" content="Structured motor phases for robust long-horizon manipulation with promptable graph constraints.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="assets/images/method-overview.png">
-    <title>PhaseAct — Phase-Aware Skill Graph for Robotic Manipulation</title>
+    <title>MPSG-Control — Bio-Inspired Phase-Aware Skill Graph</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/styles.css">
     <script src="assets/js/main.js" defer></script>
@@ -19,9 +19,9 @@
 
     <header class="site-header">
       <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="brand" href="#top" aria-label="PhaseAct home">
-          <span class="brand-mark" aria-hidden="true">PA</span>
-          <span>PhaseAct</span>
+        <a class="brand" href="#top" aria-label="MPSG-Control home">
+          <span class="brand-mark" aria-hidden="true">MC</span>
+          <span>MPSG-Control</span>
         </a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation">Menu</button>
         <div class="nav-links" id="site-navigation" data-nav-links>
@@ -39,9 +39,9 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div data-reveal>
-            <p class="eyebrow">Bio-inspired robotic manipulation</p>
-            <h1>Robust manipulation, organized in phases.</h1>
-            <p class="hero-copy">PhaseAct turns long-horizon execution into perception-grounded motor phases that can skip, roll back, recover, and be reordered by prompts.</p>
+            <p class="eyebrow">Bio-Inspired Phase-Aware Skill Graph</p>
+            <h1>Structured motor phases for robust long-horizon manipulation.</h1>
+            <p class="hero-copy">MPSG-Control decomposes multimodal robot interaction into physically grounded phases, organizes reusable skills as a perception-conditioned graph, and compiles language instructions into execution-time topology constraints.</p>
             <div class="hero-actions">
               <a class="button primary" href="https://github.com/cheng9911/mpsg_control">View code</a>
               <a class="button" href="#method">Explore the method</a>
@@ -67,7 +67,7 @@
           <div class="section-heading" data-reveal>
             <p class="eyebrow">Why phase-aware?</p>
             <h2>Local motor stability. Global structural flexibility.</h2>
-            <p>Monolithic policies let a local perception or contact error propagate through the remaining trajectory. PhaseAct inserts an explicit execution layer between low-level skills and high-level intent.</p>
+            <p>Monolithic policies let a local perception or contact error propagate through the remaining trajectory. MPSG-Control inserts an explicit phase abstraction between low-level skills and high-level intent.</p>
           </div>
           <div class="motivation-grid">
             <article class="motivation-card" data-reveal>
@@ -89,7 +89,7 @@
           <div class="section-heading" data-reveal>
             <p class="eyebrow">Method</p>
             <h2>Three modules, one execution substrate.</h2>
-            <p>PhaseAct separates phase perception, graph-structured execution, and semantic intervention while keeping them connected through explicit phase state.</p>
+            <p>MPSG-Control separates phase perception, graph-structured execution, and semantic intervention while keeping them connected through explicit phase state.</p>
           </div>
           <div class="method-grid">
             <article class="method-card" data-reveal>
@@ -109,7 +109,7 @@
             </article>
           </div>
           <figure class="figure-panel" data-reveal>
-            <img src="assets/images/method-overview.png" alt="PhaseAct framework with biological inspiration, multimodal phase detection, skill graph execution, and promptable graph constraints" width="1475" height="650">
+            <img src="assets/images/method-overview.png" alt="MPSG-Control framework with biological inspiration, multimodal phase detection, skill graph execution, and promptable graph constraints" width="1475" height="650">
             <figcaption>From feedback-driven motor primitives to multimodal phase perception, graph execution, and prompt-level structural control.</figcaption>
           </figure>
         </div>
@@ -192,7 +192,7 @@
               <figcaption>Perception-grounded rollback and skip after runtime intervention.</figcaption>
             </figure>
             <figure class="figure-panel" data-reveal>
-              <img src="assets/images/prompt-control-results.png" alt="Prompt-control comparison showing PhaseAct order compliance, task success, and recovery success" width="1480" height="390">
+              <img src="assets/images/prompt-control-results.png" alt="Prompt-control comparison showing MPSG-Control order compliance, task success, and recovery success" width="1480" height="390">
               <figcaption>Hard graph constraints resolve the trade-off between strict ordering and recovery.</figcaption>
             </figure>
           </div>
@@ -242,7 +242,7 @@
 
     <footer class="site-footer">
       <div class="container footer-grid">
-        <p><strong>PhaseAct</strong><br>Phase-aware structure for robust long-horizon manipulation.</p>
+        <p><strong>MPSG-Control</strong><br>Bio-inspired phase-aware skill graphs for robust long-horizon manipulation.</p>
         <div class="footer-links"><a href="https://github.com/cheng9911/mpsg_control">Code</a><a href="https://github.com/cheng9911/mpsg_control/blob/main/LICENSE">MIT License</a><a href="zh/index.html" lang="zh-CN">中文</a></div>
       </div>
     </footer>

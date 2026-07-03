@@ -1,6 +1,6 @@
-# PhaseAct Project Website
+# MPSG-Control Project Website
 
-Dependency-free bilingual project website for PhaseAct.
+Dependency-free bilingual project website for MPSG-Control.
 
 - English: `index.html`
 - Chinese: `zh/index.html`

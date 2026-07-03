@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PhaseAct">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MPSG-Control">
   <circle cx="32" cy="32" r="30" fill="#183b2e"/>
-  <path d="M17 45V18h13c8 0 13 4 13 11 0 8-6 12-14 12h-5v4zm7-10h5c5 0 7-2 7-6s-2-5-7-5h-5z" fill="#f5f1e7"/>
-  <circle cx="48" cy="44" r="5" fill="#b7563b"/>
+  <text x="32" y="39" fill="#f5f1e7" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">MC</text>
+  <circle cx="51" cy="46" r="4" fill="#b7563b"/>
 </svg>
