@@ -28,6 +28,7 @@ class PageParser(HTMLParser):
         self.html_lang = ""
         self.has_main = False
         self.has_h1 = False
+        self.has_icon = False
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -37,6 +38,8 @@ class PageParser(HTMLParser):
             self.has_main = True
         if tag == "h1":
             self.has_h1 = True
+        if tag == "link" and "icon" in values.get("rel", "").split():
+            self.has_icon = True
         if "id" in values:
             self.ids.add(values["id"])
         if tag in {"a", "link"} and values.get("href"):
@@ -73,6 +76,8 @@ def validate_page(page):
         failures.append(f"{page.relative_to(ROOT)}: missing html lang")
     if not parser.has_main or not parser.has_h1:
         failures.append(f"{page.relative_to(ROOT)}: requires main and h1")
+    if not parser.has_icon:
+        failures.append(f"{page.relative_to(ROOT)}: missing favicon")
     for fact in EXPECTED_FACTS:
         if fact not in text:
             failures.append(f"{page.relative_to(ROOT)}: missing result {fact}")
