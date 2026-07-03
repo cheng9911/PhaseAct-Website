@@ -297,10 +297,12 @@ h3 {
 }
 
 .phase-node strong {
+  display: block;
   font-size: 0.9rem;
 }
 
 .phase-node small {
+  display: block;
   color: #c9d9ce;
 }
 
