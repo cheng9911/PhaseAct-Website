@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183b2e">
+    <meta name="description" content="PhaseAct 将长时程机器人操作组织为由感知支撑的运动阶段，实现鲁棒恢复与提示式控制。">
+    <meta property="og:title" content="PhaseAct — 生物启发阶段感知技能图">
+    <meta property="og:description" content="感知当前阶段，重构技能图，并在无需重训底层策略的情况下恢复执行。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="../assets/images/method-overview.png">
+    <title>PhaseAct — 面向机器人操作的阶段感知技能图</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script src="../assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
+
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="PhaseAct 首页">
+          <span class="brand-mark" aria-hidden="true">PA</span>
+          <span>PhaseAct</span>
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation">菜单</button>
+        <div class="nav-links" id="site-navigation" data-nav-links>
+          <a href="#overview">概述</a>
+          <a href="#method">方法</a>
+          <a href="#experiments">实验</a>
+          <a href="#results">结果</a>
+          <a href="#code">代码</a>
+          <a class="language-link" href="../index.html" lang="en">English</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div data-reveal>
+            <p class="eyebrow">生物启发机器人操作</p>
+            <h1>以阶段组织鲁棒操作。</h1>
+            <p class="hero-copy">PhaseAct 将长时程执行转化为由感知支撑的运动阶段，使机器人能够跳过、回退、恢复，并根据提示重排任务。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://github.com/cheng9911/mpsg_control">查看代码</a>
+              <a class="button" href="#method">探索方法</a>
+            </div>
+            <p class="privacy-note">仅公开方法示意图与汇总结果；论文和未完成的出版信息保持私密。</p>
+          </div>
+
+          <aside class="phase-card" aria-label="阶段技能图示意" data-reveal>
+            <p class="phase-card-label">感知支撑的结构化执行</p>
+            <div class="phase-flow">
+              <div class="phase-node"><span class="phase-index">01</span><span><strong>到达</strong><small>视觉可行性</small></span><span class="phase-edge">→</span></div>
+              <div class="phase-node"><span class="phase-index">02</span><span><strong>抓取</strong><small>接触开始</small></span><span class="phase-edge">→</span></div>
+              <div class="phase-node"><span class="phase-index">03</span><span><strong>操作</strong><small>状态推进</small></span><span class="phase-edge">→</span></div>
+              <div class="phase-node"><span class="phase-index">04</span><span><strong>释放</strong><small>力解除</small></span><span class="phase-edge">✓</span></div>
+            </div>
+            <p class="phase-recovery">↶ 状态不一致时回退 · ⇢ 跳过已完成阶段</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-paper" id="overview">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">为什么需要阶段感知？</p>
+            <h2>局部运动稳定，全局结构灵活。</h2>
+            <p>单体策略会让局部感知或接触误差传播到后续整条轨迹。PhaseAct 在底层技能和高层意图之间引入显式执行层。</p>
+          </div>
+          <div class="motivation-grid">
+            <article class="motivation-card" data-reveal>
+              <h3>反馈决定任务进度</h3>
+              <p>多视角图像、机器人状态、夹爪状态和外部力矩把阶段转移锚定到真实物理事件，而不是仅依赖时间或外观。</p>
+              <div class="flow-strip" aria-label="多模态输入"><span>RGB</span><b>+</b><span>状态</span><b>+</b><span>力矩</span></div>
+            </article>
+            <article class="motivation-card" data-reveal>
+              <h3>结构限制故障传播</h3>
+              <p>当观测状态与当前阶段不一致时，技能图可以抑制推进、回到前驱阶段，或跳过已经由外部完成的工作。</p>
+              <div class="flow-strip" aria-label="技能图转移"><span>正常</span><b>↶</b><span>回退</span><b>⇢</b><span>跳过</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="method">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">方法</p>
+            <h2>三个模块，一个执行基础。</h2>
+            <p>PhaseAct 将阶段感知、图结构执行和语义干预分离，同时通过显式阶段状态保持三者连接。</p>
+          </div>
+          <div class="method-grid">
+            <article class="method-card" data-reveal>
+              <span class="method-number">01 · PPD</span>
+              <h3>检测交互阶段</h3>
+              <p>多模态阶段与基元检测器融合视觉、本体状态与力矩，提出具有物理意义的阶段边界，并使用 MS-TCN 进行细化。</p>
+            </article>
+            <article class="method-card" data-reveal>
+              <span class="method-number">02 · MPSG</span>
+              <h3>通过技能图执行</h3>
+              <p>多模态感知技能图将感知条件化技能表示为节点，将正常、跳过、回退与恢复转移表示为边。</p>
+            </article>
+            <article class="method-card" data-reveal>
+              <span class="method-number">03 · PPC</span>
+              <h3>通过约束重构任务</h3>
+              <p>提示式阶段控制将指令转化为节点屏蔽、边裁剪、指针更新和硬顺序约束，无需重新训练技能策略。</p>
+            </article>
+          </div>
+          <figure class="figure-panel" data-reveal>
+            <img src="../assets/images/method-overview.png" alt="PhaseAct 框架：生物启发、多模态阶段检测、技能图执行与提示式图约束" width="1475" height="650">
+            <figcaption>从反馈驱动的运动基元，扩展到多模态阶段感知、技能图执行与提示式结构控制。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section-paper" id="experiments">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">真实机器人实验</p>
+            <h2>四项任务对应四类脆弱性。</h2>
+            <p>实验覆盖顺序依赖、接触密集遮挡、几何变化和感知状态歧义。</p>
+          </div>
+          <div class="task-layout">
+            <figure class="figure-panel" data-reveal>
+              <img src="../assets/images/experimental-tasks.png" alt="四行机器人任务图片，分别展示顺序操作、充电器交互、积木堆叠和开关操作" width="980" height="900">
+              <figcaption>四项真实世界多阶段机器人操作任务。</figcaption>
+            </figure>
+            <div class="task-list">
+              <article class="task-item" data-reveal><span>01</span><div><strong>顺序抓取与放置</strong><small>测试多阶段依赖和顺序敏感执行。</small></div></article>
+              <article class="task-item" data-reveal><span>02</span><div><strong>充电器交互</strong><small>测试严重视觉遮挡下的接触事件。</small></div></article>
+              <article class="task-item" data-reveal><span>03</span><div><strong>多积木堆叠</strong><small>测试随机初始几何下的累计漂移。</small></div></article>
+              <article class="task-item" data-reveal><span>04</span><div><strong>开关操作</strong><small>测试操作前后外观相同的对称状态。</small></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-green" id="results">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">结果</p>
+            <h2>结构提升鲁棒性，同时保留可控性。</h2>
+            <p>多模态感知改善阶段边界，图执行将恢复限制在局部，提示约束则确保系统遵守指定任务顺序。</p>
+          </div>
+          <div class="results-grid">
+            <article class="result-card" data-reveal><span class="result-value">73.8%</span><strong>扰动下平均任务成功率</strong><p>在四项真实任务的运行时干预条件下统计。</p></article>
+            <article class="result-card" data-reveal><span class="result-value">100%</span><strong>顺序符合率</strong><p>提示驱动任务重排采用硬图约束。</p></article>
+            <article class="result-card" data-reveal><span class="result-value">80%</span><strong>恢复成功率</strong><p>在遵守指定执行顺序的同时保持恢复能力。</p></article>
+          </div>
+          <div class="figure-tabs">
+            <figure class="figure-panel" data-reveal>
+              <img src="../assets/images/segmentation-results.png" alt="视觉、视觉加本体状态、视觉加本体状态与力矩在四项阶段分割指标上的对比柱状图" width="1480" height="530">
+              <figcaption>视觉 + 本体状态 + 力矩达到 <strong>87.2%</strong> 帧准确率与 <strong>75.9%</strong> mIoU。</figcaption>
+            </figure>
+            <figure class="figure-panel" data-reveal>
+              <img src="../assets/images/recovery-results.png" alt="外部状态复位后的回退，以及外部完成任务后的阶段跳过示例" width="1480" height="530">
+              <figcaption>运行时干预后的感知支撑回退与阶段跳过。</figcaption>
+            </figure>
+            <figure class="figure-panel" data-reveal>
+              <img src="../assets/images/prompt-control-results.png" alt="提示控制对比，展示 PhaseAct 的顺序符合率、任务成功率和恢复成功率" width="1480" height="390">
+              <figcaption>硬图约束同时保持严格顺序和故障恢复。</figcaption>
+            </figure>
+          </div>
+          <div class="table-wrap" data-reveal>
+            <table>
+              <thead><tr><th>输入配置</th><th>F1@25</th><th>F1@50</th><th>帧准确率</th><th>mIoU</th></tr></thead>
+              <tbody>
+                <tr><td>视觉</td><td>9.2</td><td>27.5</td><td>52.7%</td><td>39.9%</td></tr>
+                <tr><td>视觉 + 本体状态</td><td>31.7</td><td>66.7</td><td>61.7%</td><td>50.7%</td></tr>
+                <tr><td><strong>视觉 + 本体状态 + 力矩</strong></td><td><strong>75.3</strong></td><td><strong>85.0</strong></td><td><strong>87.2%</strong></td><td><strong>75.9%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-green" id="code">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">论文概念与代码对应</p>
+            <h2>找到每个研究概念背后的实现。</h2>
+            <p>当前仓库属于研究代码。这里明确区分可复用结构、集成原型和实验脚本。</p>
+          </div>
+          <div class="code-grid">
+            <article class="code-card" data-reveal><h3>PPD · 阶段检测</h3><p><code>phaseact/phase_detector/ms_tcn_demo_*.py</code></p><p>双相机融合、语义特征、力矩变点、MS-TCN 训练与推理。</p><a class="code-link" href="https://github.com/cheng9911/mpsg_control/tree/main/phaseact/phase_detector">浏览阶段检测代码 →</a></article>
+            <article class="code-card" data-reveal><h3>MPSG · 集成执行</h3><p><code>phaseact/phase_detector/mpsg_new.py</code></p><p>图构建、感知匹配、路径追踪、恢复行为与执行可视化。</p><a class="code-link" href="https://github.com/cheng9911/mpsg_control/blob/main/phaseact/phase_detector/mpsg_new.py">打开 MPSG 控制器 →</a></article>
+            <article class="code-card" data-reveal><h3>技能图结构</h3><p><code>phaseact/skillgraph_control/</code></p><p>有向图基元、图可视化，以及从阶段分割演示构建技能图。</p><a class="code-link" href="https://github.com/cheng9911/mpsg_control/tree/main/phaseact/skillgraph_control">浏览技能图代码 →</a></article>
+            <article class="code-card" data-reveal><h3>PPC · 提示约束</h3><p><code>mpsg_new.py</code> 控制路径</p><p>集成式图约束研究功能，尚未封装为独立用户软件包。</p><a class="code-link" href="https://github.com/cheng9911/mpsg_control#论文概念与代码对应">阅读实现说明 →</a></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-paper" id="reproduce">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">复现与扩展</p>
+            <h2>从代码开始，也明确代码的边界。</h2>
+            <p>README 记录环境配置、本地数据布局、实际命令行参数、评估工具和生成结果。</p>
+          </div>
+          <div class="reproduce-grid">
+            <article class="note-card" data-reveal><h3>复现入口</h3><ul><li>使用显式本地路径运行多模态阶段检测</li><li>MPSG 视频可视化与子图路径追踪</li><li>帧准确率、mIoU、边界 F1、编辑分数和过分割评估</li></ul><a class="button" href="https://github.com/cheng9911/mpsg_control#快速开始">打开快速开始</a></article>
+            <article class="note-card" data-reveal><h3>当前研究范围</h3><ul><li>部分脚本仍保留特定工作站默认路径</li><li>PPC 为集成功能，尚未单独封装</li><li>恢复依赖演示或已经验证的轨迹</li><li>机器人执行需要特定硬件和策略模型</li></ul><a class="button" href="https://github.com/cheng9911/mpsg_control/blob/main/OUTPUT_MAPPING.md">查看输出映射</a></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p><strong>PhaseAct</strong><br>以阶段感知结构实现鲁棒长时程机器人操作。</p>
+        <div class="footer-links"><a href="https://github.com/cheng9911/mpsg_control">代码</a><a href="https://github.com/cheng9911/mpsg_control/blob/main/LICENSE">MIT 许可证</a><a href="../index.html" lang="en">English</a></div>
+      </div>
+    </footer>
+  </body>
+</html>

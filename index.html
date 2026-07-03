@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183b2e">
+    <meta name="description" content="PhaseAct organizes long-horizon robotic manipulation into perception-grounded motor phases for robust recovery and promptable control.">
+    <meta property="og:title" content="PhaseAct — Bio-Inspired Phase-Aware Skill Graph">
+    <meta property="og:description" content="Perceive the phase, reconfigure the graph, and recover without retraining low-level policies.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/method-overview.png">
+    <title>PhaseAct — Phase-Aware Skill Graph for Robotic Manipulation</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="PhaseAct home">
+          <span class="brand-mark" aria-hidden="true">PA</span>
+          <span>PhaseAct</span>
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation">Menu</button>
+        <div class="nav-links" id="site-navigation" data-nav-links>
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#experiments">Experiments</a>
+          <a href="#results">Results</a>
+          <a href="#code">Code</a>
+          <a class="language-link" href="zh/index.html" lang="zh-CN">中文</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div data-reveal>
+            <p class="eyebrow">Bio-inspired robotic manipulation</p>
+            <h1>Robust manipulation, organized in phases.</h1>
+            <p class="hero-copy">PhaseAct turns long-horizon execution into perception-grounded motor phases that can skip, roll back, recover, and be reordered by prompts.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://github.com/cheng9911/mpsg_control">View code</a>
+              <a class="button" href="#method">Explore the method</a>
+            </div>
+            <p class="privacy-note">Public method diagrams and aggregate results. The manuscript and unfinished publication metadata remain private.</p>
+          </div>
+
+          <aside class="phase-card" aria-label="Illustrative phase graph" data-reveal>
+            <p class="phase-card-label">Perception-grounded execution</p>
+            <div class="phase-flow">
+              <div class="phase-node"><span class="phase-index">01</span><span><strong>Reach</strong><small>visual feasibility</small></span><span class="phase-edge">→</span></div>
+              <div class="phase-node"><span class="phase-index">02</span><span><strong>Grasp</strong><small>contact onset</small></span><span class="phase-edge">→</span></div>
+              <div class="phase-node"><span class="phase-index">03</span><span><strong>Manipulate</strong><small>state progression</small></span><span class="phase-edge">→</span></div>
+              <div class="phase-node"><span class="phase-index">04</span><span><strong>Release</strong><small>force release</small></span><span class="phase-edge">✓</span></div>
+            </div>
+            <p class="phase-recovery">↶ Roll back on inconsistency · ⇢ Skip completed phases</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-paper" id="overview">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Why phase-aware?</p>
+            <h2>Local motor stability. Global structural flexibility.</h2>
+            <p>Monolithic policies let a local perception or contact error propagate through the remaining trajectory. PhaseAct inserts an explicit execution layer between low-level skills and high-level intent.</p>
+          </div>
+          <div class="motivation-grid">
+            <article class="motivation-card" data-reveal>
+              <h3>Feedback defines progress</h3>
+              <p>Multi-view images, robot state, gripper state, and external torque anchor transitions to physical events rather than elapsed time or appearance alone.</p>
+              <div class="flow-strip" aria-label="Multimodal inputs"><span>RGB</span><b>+</b><span>State</span><b>+</b><span>Torque</span></div>
+            </article>
+            <article class="motivation-card" data-reveal>
+              <h3>Structure contains failure</h3>
+              <p>When the observed state disagrees with the active phase, the graph can suppress advancement, revisit a predecessor, or skip work already completed externally.</p>
+              <div class="flow-strip" aria-label="Graph transitions"><span>Nominal</span><b>↶</b><span>Rollback</span><b>⇢</b><span>Skip</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="method">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Method</p>
+            <h2>Three modules, one execution substrate.</h2>
+            <p>PhaseAct separates phase perception, graph-structured execution, and semantic intervention while keeping them connected through explicit phase state.</p>
+          </div>
+          <div class="method-grid">
+            <article class="method-card" data-reveal>
+              <span class="method-number">01 · PPD</span>
+              <h3>Detect the interaction phase</h3>
+              <p>The Multimodal Phase-and-Primitive Detector fuses vision, proprioception, and torque, proposes physically meaningful boundaries, and refines them with MS-TCN.</p>
+            </article>
+            <article class="method-card" data-reveal>
+              <span class="method-number">02 · MPSG</span>
+              <h3>Execute through a skill graph</h3>
+              <p>The Multimodal Perception Skill Graph represents conditioned skills as nodes and nominal, skip, rollback, and recovery transitions as edges.</p>
+            </article>
+            <article class="method-card" data-reveal>
+              <span class="method-number">03 · PPC</span>
+              <h3>Reconfigure with constraints</h3>
+              <p>Promptable Phase Control turns instructions into node masks, edge pruning, pointer updates, and hard ordering constraints without retraining skill policies.</p>
+            </article>
+          </div>
+          <figure class="figure-panel" data-reveal>
+            <img src="assets/images/method-overview.png" alt="PhaseAct framework with biological inspiration, multimodal phase detection, skill graph execution, and promptable graph constraints" width="1475" height="650">
+            <figcaption>From feedback-driven motor primitives to multimodal phase perception, graph execution, and prompt-level structural control.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section-paper" id="experiments">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Real-world experiments</p>
+            <h2>Four tasks expose four kinds of brittleness.</h2>
+            <p>The evaluation covers sequential dependencies, contact-rich occlusion, geometric variation, and perceptual state ambiguity.</p>
+          </div>
+          <div class="task-layout">
+            <figure class="figure-panel" data-reveal>
+              <img src="assets/images/experimental-tasks.png" alt="Four rows of robot task images showing sequential manipulation, charger interaction, block stacking, and switch manipulation" width="980" height="900">
+              <figcaption>Four real-world, multi-stage manipulation settings.</figcaption>
+            </figure>
+            <div class="task-list">
+              <article class="task-item" data-reveal><span>01</span><div><strong>Sequential pick-and-place</strong><small>Tests multi-stage dependencies and order-sensitive execution.</small></div></article>
+              <article class="task-item" data-reveal><span>02</span><div><strong>Charger interaction</strong><small>Tests contact events hidden by severe visual occlusion.</small></div></article>
+              <article class="task-item" data-reveal><span>03</span><div><strong>Multi-block stacking</strong><small>Tests accumulated drift under randomized initial geometry.</small></div></article>
+              <article class="task-item" data-reveal><span>04</span><div><strong>Switch manipulation</strong><small>Tests symmetric states that look identical before and after action.</small></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-green" id="results">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Results</p>
+            <h2>Structure improves robustness without giving up control.</h2>
+            <p>Multimodal phase perception sharpens boundaries; graph execution localizes recovery; prompt constraints preserve the requested task order.</p>
+          </div>
+          <div class="results-grid">
+            <article class="result-card" data-reveal><span class="result-value">73.8%</span><strong>Average disturbed-task success</strong><p>Across four real-world tasks with runtime intervention.</p></article>
+            <article class="result-card" data-reveal><span class="result-value">100%</span><strong>Order compliance</strong><p>For prompt-driven task reordering with hard graph constraints.</p></article>
+            <article class="result-card" data-reveal><span class="result-value">80%</span><strong>Recovery success</strong><p>While maintaining the requested execution order.</p></article>
+          </div>
+          <div class="figure-tabs">
+            <figure class="figure-panel" data-reveal>
+              <img src="assets/images/segmentation-results.png" alt="Bar chart comparing vision, vision plus proprioception, and vision plus proprioception plus torque for four segmentation metrics" width="1480" height="530">
+              <figcaption>Vision + proprioception + torque reaches <strong>87.2%</strong> frame accuracy and <strong>75.9%</strong> mIoU.</figcaption>
+            </figure>
+            <figure class="figure-panel" data-reveal>
+              <img src="assets/images/recovery-results.png" alt="Examples of rollback after an external state reset and phase skipping after external task completion" width="1480" height="530">
+              <figcaption>Perception-grounded rollback and skip after runtime intervention.</figcaption>
+            </figure>
+            <figure class="figure-panel" data-reveal>
+              <img src="assets/images/prompt-control-results.png" alt="Prompt-control comparison showing PhaseAct order compliance, task success, and recovery success" width="1480" height="390">
+              <figcaption>Hard graph constraints resolve the trade-off between strict ordering and recovery.</figcaption>
+            </figure>
+          </div>
+          <div class="table-wrap" data-reveal>
+            <table>
+              <thead><tr><th>Configuration</th><th>F1@25</th><th>F1@50</th><th>Frame accuracy</th><th>mIoU</th></tr></thead>
+              <tbody>
+                <tr><td>Vision</td><td>9.2</td><td>27.5</td><td>52.7%</td><td>39.9%</td></tr>
+                <tr><td>Vision + proprioception</td><td>31.7</td><td>66.7</td><td>61.7%</td><td>50.7%</td></tr>
+                <tr><td><strong>Vision + proprioception + torque</strong></td><td><strong>75.3</strong></td><td><strong>85.0</strong></td><td><strong>87.2%</strong></td><td><strong>75.9%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-green" id="code">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Paper-to-code map</p>
+            <h2>Find the implementation behind each idea.</h2>
+            <p>The repository is research code. This map distinguishes reusable structures from integrated prototypes and experiment scripts.</p>
+          </div>
+          <div class="code-grid">
+            <article class="code-card" data-reveal><h3>PPD · Phase detection</h3><p><code>phaseact/phase_detector/ms_tcn_demo_*.py</code></p><p>Dual-camera fusion, semantic features, torque-aware change points, MS-TCN training and inference.</p><a class="code-link" href="https://github.com/cheng9911/mpsg_control/tree/main/phaseact/phase_detector">Browse phase detector →</a></article>
+            <article class="code-card" data-reveal><h3>MPSG · Integrated execution</h3><p><code>phaseact/phase_detector/mpsg_new.py</code></p><p>Graph creation, perception matching, path tracking, recovery behavior, and visualized execution.</p><a class="code-link" href="https://github.com/cheng9911/mpsg_control/blob/main/phaseact/phase_detector/mpsg_new.py">Open MPSG controller →</a></article>
+            <article class="code-card" data-reveal><h3>Graph structures</h3><p><code>phaseact/skillgraph_control/</code></p><p>Directed graph primitives, visualization, and graph construction from segmented demonstrations.</p><a class="code-link" href="https://github.com/cheng9911/mpsg_control/tree/main/phaseact/skillgraph_control">Browse graph code →</a></article>
+            <article class="code-card" data-reveal><h3>PPC · Prompt constraints</h3><p><code>mpsg_new.py</code> control paths</p><p>Integrated research functionality for graph constraints; not yet a standalone user-facing package.</p><a class="code-link" href="https://github.com/cheng9911/mpsg_control#paper-to-code-map">Read implementation notes →</a></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-paper" id="reproduce">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Reproduce and extend</p>
+            <h2>Start from the code, with the limits made explicit.</h2>
+            <p>The README documents environment setup, local data layout, actual command-line arguments, evaluation utilities, and generated outputs.</p>
+          </div>
+          <div class="reproduce-grid">
+            <article class="note-card" data-reveal><h3>Reproduction entry points</h3><ul><li>Multimodal phase detection with explicit local paths</li><li>MPSG video visualization and subgraph tracking</li><li>Frame accuracy, mIoU, boundary F1, edit score, and over-segmentation evaluation</li></ul><a class="button" href="https://github.com/cheng9911/mpsg_control#quick-start">Open quick start</a></article>
+            <article class="note-card" data-reveal><h3>Current research scope</h3><ul><li>Workstation-specific defaults remain in some scripts</li><li>PPC is integrated rather than separately packaged</li><li>Recovery depends on demonstrated or validated traces</li><li>Robot execution requires experiment-specific hardware and policies</li></ul><a class="button" href="https://github.com/cheng9911/mpsg_control/blob/main/OUTPUT_MAPPING.md">See output mapping</a></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p><strong>PhaseAct</strong><br>Phase-aware structure for robust long-horizon manipulation.</p>
+        <div class="footer-links"><a href="https://github.com/cheng9911/mpsg_control">Code</a><a href="https://github.com/cheng9911/mpsg_control/blob/main/LICENSE">MIT License</a><a href="zh/index.html" lang="zh-CN">中文</a></div>
+      </div>
+    </footer>
+  </body>
+</html>
