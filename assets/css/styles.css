@@ -494,6 +494,42 @@ h3 {
   color: var(--ink-soft);
 }
 
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.demo-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.demo-card video {
+  width: 100%;
+  aspect-ratio: 960 / 404;
+  object-fit: cover;
+  background: #0f1f19;
+}
+
+.demo-card figcaption {
+  padding: 1rem 1.1rem 1.15rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.demo-card strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+}
+
 .results-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -674,7 +710,8 @@ code {
   }
 
   .method-grid,
-  .results-grid {
+  .results-grid,
+  .demo-grid {
     grid-template-columns: 1fr;
   }
 }

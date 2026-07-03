@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [ROOT / "index.html", ROOT / "zh" / "index.html"]
-REQUIRED_IDS = {"overview", "method", "experiments", "results", "code", "reproduce"}
+REQUIRED_IDS = {"overview", "method", "experiments", "demos", "results", "code", "reproduce"}
 FORBIDDEN = {
     "Firstname Lastname",
     "e-mail@e-mail.com",
